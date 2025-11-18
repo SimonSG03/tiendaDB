@@ -1,0 +1,14 @@
+CREATE DATABASE tienda;
+\c tienda;
+
+CREATE TABLE producto (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100),
+    precio NUMERIC(10,2),
+    stock INT
+);
+
+INSERT INTO producto (nombre, precio, stock)
+VALUES ('Teclado', 25.99, 10),
+       ('Ratón', 15.50, 20),
+       ('Monitor', 150.00, 5);
