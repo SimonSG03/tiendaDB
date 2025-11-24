@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            style="-fx-background-color: linear-gradient(to right, #2A7B9B 0%, #57C785 50%, #EDDD53 100%);"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="es.simonsg.tiendadb.controller.BusquedaController">
+    <children>
+        <Label layoutX="200.0" layoutY="20.0" text="Búsqueda de Productos">
+            <font>
+                <Font name="Calibri Bold" size="24.0" />
+            </font>
+        </Label>
+
+        <TextField fx:id="txtBusqueda" layoutX="50.0" layoutY="70.0" prefWidth="400.0"
+                   promptText="Buscar por nombre..."/>
+        <Button layoutX="460.0" layoutY="70.0" text="Buscar" onAction="#onBuscar"/>
+
+        <TableView fx:id="tablaResultados" layoutX="50.0" layoutY="120.0"
+                   prefHeight="200.0" prefWidth="500.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="75.0" text="ID" />
+                <TableColumn fx:id="colNombre" prefWidth="250.0" text="Nombre" />
+                <TableColumn fx:id="colPrecio" prefWidth="87.5" text="Precio" />
+                <TableColumn fx:id="colStock" prefWidth="87.5" text="Stock" />
+            </columns>
+        </TableView>
+
+        <Button layoutX="250.0" layoutY="340.0" text="Volver" onAction="#onVolver"/>
+    </children>
+</AnchorPane>

@@ -92,6 +92,11 @@ public class TiendaController {
     }
 
     @FXML
+    public void onIrBusqueda() {
+        SceneManager.getInstance().switchScene("busqueda");
+    }
+
+    @FXML
     private void onEliminar() {
         Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
 
@@ -108,7 +113,7 @@ public class TiendaController {
         confirmacion.setContentText("¿Estás seguro de eliminar: " + seleccionado.getNombre() + "?");
 
         if (confirmacion.showAndWait().get() == ButtonType.OK) {
-            boolean exito = service.eliminarProducto(seleccionado);
+            boolean exito = service.eliminarProducto(seleccionado.getId());
             if (exito) {
                 System.out.println("✓ Producto eliminado");
                 mostrarInfo("Éxito", "Producto eliminado correctamente");

@@ -1,14 +1,18 @@
 CREATE DATABASE tienda;
 \c tienda;
 
-CREATE TABLE producto (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(100),
-    precio NUMERIC(10,2),
-    stock INT
+-- 1. Creación de la tabla Producto
+CREATE TABLE Producto (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio DECIMAL(10, 2) NOT NULL,
+    stock INT NOT NULL
 );
 
-INSERT INTO producto (nombre, precio, stock)
-VALUES ('Teclado', 25.99, 10),
-       ('Ratón', 15.50, 20),
-       ('Monitor', 150.00, 5);
+-- 2. Inserción de datos iniciales (INSERTs iniciales)
+INSERT INTO Producto (nombre, precio, stock) VALUES
+('Monitor 27" 144Hz', 350.00, 25),
+('Ratón Gaming Inalámbrico', 89.99, 50),
+('Teclado Mecánico TKL', 120.50, 40),
+('Webcam HD 1080p', 45.00, 75),
+('Disco SSD 1TB NVMe', 65.99, 90);
